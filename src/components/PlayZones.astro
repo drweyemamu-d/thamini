@@ -1,0 +1,136 @@
+---
+const zones = [
+  {
+    num: "01",
+    label: "Ages 1–4",
+    title: "Toddler Soft-Play",
+    description: "A fully cushioned world built at toddler scale. Gentle slopes, sensory ball pools, foam blocks, and crawl tunnels designed so tiny adventurers can explore confidently — and parents can breathe.",
+    features: ["Foam-padded floors & walls", "Sensory ball pool", "Crawl tunnels", "Dedicated under-4 zone"],
+    image: "/images/zone-toddler.webp",
+    imageAlt: "Toddler play zone at Thamini Kids",
+    color: "#1A8B8D",
+  },
+  {
+    num: "02",
+    label: "Ages 4–12",
+    title: "Adventure Climb",
+    description: "A bouldering traverse wall and rope-climb tower that teaches kids what their bodies can actually do. Colour-coded routes grow with them. Every hold is a small victory.",
+    features: ["Colour-coded difficulty routes", "Safety harness station", "Rope climb tower", "Padded landing zones"],
+    image: "/images/zone-climbing.webp",
+    imageAlt: "Adventure climbing wall at Thamini Kids",
+    color: "#F47920",
+  },
+  {
+    num: "03",
+    label: "Ages 3–12",
+    title: "Obstacle Course",
+    description: "Rope bridges. Foam rollers. Balance beams. A zip-line launch. And at the very end — a two-metre drop into a sea of 50,000 colourful balls. They will ask to go again. Every time.",
+    features: ["Full obstacle run", "Zip-line finale", "50,000-ball pit", "Supervised jump zone"],
+    image: "/images/zone-obstacle.webp",
+    imageAlt: "Obstacle course at Thamini Kids",
+    color: "#F5A623",
+  },
+];
+---
+
+<section id="play" class="py-24 md:py-36" style="background-color: #001A2B;">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-10 lg:px-16">
+
+    <!-- Header -->
+    <div class="mb-16 md:mb-20">
+      <div class="flex items-center gap-4 mb-6 reveal">
+        <span class="section-label">01 / Play Zones</span>
+        <div class="rule flex-1"></div>
+      </div>
+      <h2
+        class="reveal reveal-delay-1"
+        style="font-family: 'Nunito Sans', sans-serif; font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.5rem); color: #F5F0E8; letter-spacing: -0.03em; line-height: 1.05; max-width: 20ch;"
+      >
+        Three worlds.<br />Every age covered.
+      </h2>
+    </div>
+
+    <!-- Zone rows -->
+    <div class="flex flex-col divide-y" style="border-color: rgba(245,240,232,0.07);">
+      {zones.map((zone, i) => (
+        <div
+          class={`reveal reveal-delay-${i + 1} py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12`}
+          style="border-color: rgba(245,240,232,0.07);"
+        >
+          <!-- Zone meta -->
+          <div class="lg:col-span-1 flex lg:flex-col items-start gap-4">
+            <span
+              style={`font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 500; color: ${zone.color}; letter-spacing: 0.05em;`}
+            >
+              {zone.num}
+            </span>
+            <span
+              class="px-2.5 py-1 rounded-full text-xs font-medium"
+              style={`background: rgba(245,240,232,0.06); color: rgba(245,240,232,0.55); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.04em; border: 1px solid rgba(245,240,232,0.08);`}
+            >
+              {zone.label}
+            </span>
+          </div>
+
+          <!-- Zone image — small, contained -->
+          <div class="lg:col-span-3 order-last lg:order-none">
+            <div
+              class="overflow-hidden rounded-xl"
+              style="aspect-ratio: 4/3;"
+            >
+              <img
+                src={zone.image}
+                alt={zone.imageAlt}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-700"
+                style="filter: brightness(0.88) saturate(0.9);"
+                onmouseover="this.style.transform='scale(1.04)'; this.style.filter='brightness(0.95) saturate(1)';"
+                onmouseout="this.style.transform='scale(1)'; this.style.filter='brightness(0.88) saturate(0.9)';"
+              />
+            </div>
+          </div>
+
+          <!-- Zone content -->
+          <div class="lg:col-span-8">
+            <h3
+              class="mb-4"
+              style="font-family: 'Nunito Sans', sans-serif; font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); color: #F5F0E8; letter-spacing: -0.025em; line-height: 1.1;"
+            >
+              {zone.title}
+            </h3>
+            <p
+              class="mb-6 max-w-prose"
+              style="font-size: 0.9375rem; color: rgba(245,240,232,0.55); line-height: 1.75; font-family: 'Poppins', sans-serif;"
+            >
+              {zone.description}
+            </p>
+            <ul class="flex flex-wrap gap-2">
+              {zone.features.map((feat) => (
+                <li
+                  class="flex items-center gap-2 text-xs px-3 py-1.5"
+                  style={`background: rgba(245,240,232,0.04); border: 1px solid rgba(245,240,232,0.08); border-radius: 6px; color: rgba(245,240,232,0.60); font-family: 'Poppins', sans-serif;`}
+                >
+                  <span
+                    class="w-1 h-1 rounded-full flex-shrink-0"
+                    style={`background: ${zone.color};`}
+                    aria-hidden="true"
+                  ></span>
+                  {feat}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Footnote -->
+    <p
+      class="mt-10 reveal"
+      style="font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: rgba(245,240,232,0.30); letter-spacing: 0.04em;"
+    >
+      All zones are supervised. Grip socks required — available at reception for TZS 3,000.
+    </p>
+  </div>
+</section>

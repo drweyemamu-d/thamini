@@ -1,0 +1,99 @@
+---
+const reviews = [
+  {
+    author: "Lightness",
+    initial: "L",
+    text: "Kwa kweli Thamini Kids is a beautiful and safe place for kids to play and have fun. Mazingira ni masafi, the staff are very friendly and caring. My daughter enjoys this place so much.",
+    color: "#F47920",
+  },
+  {
+    author: "Miriam",
+    initial: "M",
+    text: "Best and safest place for children to play and have fun. I love how well-organised everything is. My kids always leave happy and tired — which is exactly what I need.",
+    color: "#1A8B8D",
+  },
+  {
+    author: "Naomi",
+    initial: "N",
+    text: "I love how kids are well taken care of. You can sit, have a coffee, and actually relax knowing your child is safe and having the time of their life.",
+    color: "#F5A623",
+  },
+];
+---
+
+<section id="reviews" class="py-24 md:py-36" style="background-color: #001A2B;">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-10 lg:px-16">
+
+    <!-- Header -->
+    <div class="mb-16 md:mb-20">
+      <div class="flex items-center gap-4 mb-6 reveal">
+        <span class="section-label">05 / What parents say</span>
+        <div class="rule flex-1"></div>
+      </div>
+      <h2
+        class="reveal reveal-delay-1"
+        style="font-family: 'Nunito Sans', sans-serif; font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.5rem); color: #F5F0E8; letter-spacing: -0.03em; line-height: 1.05;"
+      >
+        Don't take our word for it.
+      </h2>
+    </div>
+
+    <!-- Review cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      {reviews.map((r, i) => (
+        <blockquote
+          class={`reveal reveal-delay-${i + 1} flex flex-col p-7`}
+          style="background: #001E33; border: 1px solid rgba(245,240,232,0.07); border-radius: 16px;"
+        >
+          <!-- Quote mark -->
+          <span
+            class="block mb-5"
+            style="font-family: 'Georgia', serif; font-size: 3rem; line-height: 1; color: rgba(245,240,232,0.10); margin-top: -8px;"
+            aria-hidden="true"
+          >"</span>
+
+          <p
+            class="flex-1 mb-8"
+            style="font-size: 0.9375rem; color: rgba(245,240,232,0.70); line-height: 1.80; font-family: 'Poppins', sans-serif; font-style: italic;"
+          >
+            {r.text}
+          </p>
+
+          <!-- Author -->
+          <footer class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+              style={`background: ${r.color}22; border: 1px solid ${r.color}44;`}
+              aria-hidden="true"
+            >
+              <span style={`font-family: 'Nunito Sans', sans-serif; font-weight: 800; font-size: 0.875rem; color: ${r.color};`}>
+                {r.initial}
+              </span>
+            </div>
+            <div>
+              <cite
+                class="not-italic"
+                style="font-family: 'Poppins', sans-serif; font-size: 0.875rem; font-weight: 600; color: #F5F0E8;"
+              >
+                {r.author}
+              </cite>
+              <p style="font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; color: rgba(245,240,232,0.30); letter-spacing: 0.05em; margin-top: 1px;">
+                Google Review
+              </p>
+            </div>
+            <!-- Google G -->
+            <div class="ml-auto">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+  </div>
+</section>
